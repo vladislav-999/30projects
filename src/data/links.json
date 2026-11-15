@@ -1,0 +1,56 @@
+{
+  "profile": {
+    "name": "Vladislav",
+    "handle": "@vladislav_io",
+    "initials": "VO",
+    "avatar": "",
+    "bio": "Senior developer & solution architect. React Native, TypeScript, Node.js — shipping one project a day for 30 days.",
+    "shareUrl": "https://instagram.com/vladislav_io"
+  },
+  "links": [
+    {
+      "title": "30 Projects in 30 Days",
+      "subtitle": "Day 01 of 30 · follow the series",
+      "url": "https://instagram.com/vladislav_io",
+      "icon": "rocket",
+      "featured": true
+    },
+    {
+      "title": "GitHub",
+      "subtitle": "Source code for every project",
+      "url": "https://github.com/vladislav-999",
+      "icon": "github"
+    },
+    {
+      "title": "React Native starter kit",
+      "subtitle": "Expo + TypeScript template, free",
+      "url": "https://github.com/vladislav-999",
+      "icon": "package"
+    },
+    {
+      "title": "Book an architecture call",
+      "subtitle": "30 min · estimates & tech review",
+      "url": "https://cal.com",
+      "icon": "calendar"
+    },
+    {
+      "title": "Ship Notes newsletter",
+      "subtitle": "One short email every Sunday",
+      "url": "https://substack.com",
+      "icon": "mail"
+    },
+    {
+      "title": "My dev setup",
+      "subtitle": "Desk, gear and VS Code config",
+      "url": "https://github.com/vladislav-999",
+      "icon": "laptop"
+    }
+  ],
+  "socials": [
+    { "label": "Instagram", "url": "https://instagram.com/vladislav_io", "icon": "instagram" },
+    { "label": "GitHub", "url": "https://github.com/vladislav-999", "icon": "github" },
+    { "label": "LinkedIn", "url": "https://linkedin.com", "icon": "linkedin" },
+    { "label": "YouTube", "url": "https://youtube.com", "icon": "youtube" },
+    { "label": "X", "url": "https://x.com", "icon": "x" }
+  ]
+}

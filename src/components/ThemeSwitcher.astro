@@ -1,0 +1,111 @@
+---
+/**
+ * The only interactive part of the page. It renders static buttons; the tiny
+ * <theme-switcher> custom element below is the one island that ships JS.
+ *   variant="mode"   → Dark / Light segmented control
+ *   variant="themes" → Neon / Minimal / Sunset / Mono swatches
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  variant: 'mode' | 'themes';
+  labels?: boolean;
+  class?: string;
+}
+const { variant, labels = false, class: className } = Astro.props;
+
+const swatches = [
+  { id: 'neon', label: 'Neon', bg: 'linear-gradient(135deg,#FF2E9A,#22D3EE)' },
+  { id: 'minimal', label: 'Minimal', bg: 'linear-gradient(var(--text),var(--text))' },
+  { id: 'sunset', label: 'Sunset', bg: 'linear-gradient(135deg,#FF2E9A,#FFB547)' },
+  { id: 'mono', label: 'Mono', bg: 'linear-gradient(135deg,#F4F4F8,#6E6E80)' },
+];
+---
+
+<theme-switcher class={className}>
+  {variant === 'mode' ? (
+    <div class:list={['seg', labels && 'flex w-full']} role="group" aria-label="Appearance">
+      <button
+        type="button"
+        data-set-mode="dark"
+        aria-pressed="true"
+        aria-label={labels ? undefined : 'Dark mode'}
+      >
+        <Icon name="moon" size={16} />
+        {labels && 'Dark'}
+      </button>
+      <button
+        type="button"
+        data-set-mode="light"
+        aria-pressed="false"
+        aria-label={labels ? undefined : 'Light mode'}
+      >
+        <Icon name="sun" size={16} />
+        {labels && 'Light'}
+      </button>
+    </div>
+  ) : (
+    <div class="flex gap-2.5" role="group" aria-label="Page theme">
+      {swatches.map((s) => (
+        <div class="flex flex-col items-center gap-1.5">
+          <button
+            type="button"
+            class="swatch"
+            data-set-theme={s.id}
+            aria-pressed={s.id === 'neon' ? 'true' : 'false'}
+            aria-label={`${s.label} theme`}
+          >
+            <span style={`background:${s.bg}`} />
+          </button>
+          {labels && <span class="font-mono text-[11px] text-muted">{s.label}</span>}
+        </div>
+      ))}
+    </div>
+  )}
+</theme-switcher>
+
+<script>
+  import { STORAGE_KEYS, isColorMode, isPageTheme } from '../lib/theme';
+
+  const root = document.documentElement;
+
+  /** Keep aria-pressed in sync across every switcher on the page. */
+  function syncPressed(): void {
+    document.querySelectorAll<HTMLButtonElement>('[data-set-mode]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.setMode === root.dataset.theme));
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-set-theme]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.setTheme === root.dataset.lp));
+    });
+  }
+
+  function save(key: string, value: string): void {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Storage blocked: the choice still applies for this visit.
+    }
+  }
+
+  class ThemeSwitcher extends HTMLElement {
+    connectedCallback(): void {
+      syncPressed();
+      this.addEventListener('click', (e) => {
+        const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+        if (!btn) return;
+        const mode = btn.dataset.setMode;
+        const theme = btn.dataset.setTheme;
+        if (isColorMode(mode)) {
+          root.dataset.theme = mode;
+          save(STORAGE_KEYS.mode, mode);
+        } else if (isPageTheme(theme)) {
+          root.dataset.lp = theme;
+          save(STORAGE_KEYS.theme, theme);
+        }
+        syncPressed();
+      });
+    }
+  }
+
+  if (!customElements.get('theme-switcher')) customElements.define('theme-switcher', ThemeSwitcher);
+</script>
