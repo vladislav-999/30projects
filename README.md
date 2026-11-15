@@ -21,6 +21,7 @@ A fast, themeable link-in-bio page with every link in one JSON file.
 - [Astro 5](https://astro.build) (static output)
 - TypeScript (strict)
 - Tailwind CSS 4 mapped to shared CSS-variable design tokens
+- Self-hosted fonts via Fontsource (Anton, Inter, JetBrains Mono)
 - `qrcode` (runs at build time only)
 - Vitest, ESLint, Prettier
 

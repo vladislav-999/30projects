@@ -10,8 +10,9 @@
 :root {
   /* ---- type ---- */
   --font-display: 'Anton', Impact, sans-serif; /* uppercase headlines */
-  --font-ui: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace; /* numbers, labels, code */
+  --font-ui: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono:
+    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace; /* numbers, labels, code */
   --text-base: 15px;
   --leading: 1.45;
   --label-size: 12px;
