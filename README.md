@@ -1,43 +1,61 @@
-# Astro Starter Kit: Minimal
+# LinkPage — Link-in-Bio Page
 
-```sh
-npm create astro@latest -- --template minimal
+A fast, themeable link-in-bio page with every link in one JSON file.
+
+**Live demo:** [link-in-bio.vercel.app](https://example.com) _(placeholder)_
+
+![LinkPage screenshot](docs/screenshot.png)
+
+## Features
+
+- Avatar (or initials), name, handle, bio, 6 link buttons and social icons
+- 4 page themes: **Neon**, **Minimal**, **Sunset**, **Mono**
+- Dark / light toggle; both choices are saved in `localStorage`
+- All links live in one file: [`src/data/links.json`](src/data/links.json)
+- Build-time QR code for the share card (desktop)
+- Error state if `links.json` is invalid, empty state if it has no links, custom 404
+- Keyboard friendly, visible focus, `aria-pressed` toggles, respects `prefers-reduced-motion`
+
+## Tech stack
+
+- [Astro 5](https://astro.build) (static output)
+- TypeScript (strict)
+- Tailwind CSS 4 mapped to shared CSS-variable design tokens
+- `qrcode` (runs at build time only)
+- Vitest, ESLint, Prettier
+
+## Under the hood
+
+The page is plain static HTML. The only JavaScript is a tiny `<theme-switcher>` custom
+element (the one island), around 1 KB.
+
+Each theme is about 10 lines of CSS variables (`--lp`, `--acc`, `--ink`, `--glow`) in
+[`src/styles/global.css`](src/styles/global.css). Dark/light is a second axis
+(`data-theme`), so every theme works in both modes.
+
+To avoid a flash of the wrong theme, [`applyStoredTheme()`](src/lib/theme.ts) is
+serialised into an inline `<script>` in `<head>`. It reads `localStorage` and sets
+`data-theme` / `data-lp` on `<html>` **before the first paint**.
+
+## Edit your links
+
+Open `src/data/links.json` and change `profile`, `links` (icon names: `rocket`, `github`,
+`package`, `calendar`, `mail`, `laptop`, `link`) and `socials`. The config is validated at
+build time.
+
+## Run locally
+
+```bash
+nvm use        # Node 22
+npm install
+npm run dev     # http://localhost:4321
+npm test        # unit tests
+npm run lint
+npm run build   # astro check + static build to dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Deploys to Vercel with the default Astro settings.
 
-## 🚀 Project Structure
+---
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Part of **30 Projects in 30 Days** by [@vladislav_io](https://instagram.com/vladislav_io).
