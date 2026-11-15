@@ -1,0 +1,284 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Map the shared design tokens to Tailwind utilities (bg-surface, text-muted, font-display, …). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-line-2: var(--border-2);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-acc: var(--acc);
+  --color-ink: var(--ink);
+  --color-acc-soft: var(--acc-soft);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-mono);
+  --radius-card: var(--radius-xl);
+  --radius-ctl: var(--radius-md);
+  --radius-row: var(--radius-lg);
+}
+
+/*
+ * Page themes. Each theme is ~10 lines of CSS variables: the ring/hero gradient
+ * (--lp) plus the accent used by icon boxes and glows. Dark/light is a separate
+ * axis (data-theme), so every theme works in both modes.
+ */
+[data-lp='neon'] {
+  --lp: linear-gradient(135deg, #ff2e9a, #22d3ee);
+  --acc: #ff2e9a;
+  --ink: #ff6bb8;
+  --acc-soft: rgba(255, 46, 154, 0.14);
+  --glow: rgba(255, 46, 154, 0.38);
+}
+[data-lp='neon'][data-theme='light'] {
+  --ink: #c2126c;
+}
+[data-lp='minimal'] {
+  --lp: linear-gradient(var(--text), var(--text));
+  --acc: var(--text);
+  --ink: var(--text);
+  --acc-soft: var(--surface-2);
+  --glow: transparent;
+}
+[data-lp='sunset'] {
+  --lp: linear-gradient(135deg, #ff2e9a, #ffb547);
+  --acc: #ff8a3d;
+  --ink: #ffb547;
+  --acc-soft: rgba(255, 138, 61, 0.15);
+  --glow: rgba(255, 120, 80, 0.38);
+}
+[data-lp='sunset'][data-theme='light'] {
+  --ink: #b04a05;
+}
+[data-lp='mono'] {
+  --lp: linear-gradient(135deg, #f4f4f8, #6e6e80);
+  --acc: #9a9aac;
+  --ink: #d0d0dc;
+  --acc-soft: rgba(160, 160, 180, 0.16);
+  --glow: rgba(160, 160, 180, 0.3);
+}
+[data-lp='mono'][data-theme='light'] {
+  --lp: linear-gradient(135deg, #3a3a48, #9a9aac);
+  --ink: #3a3a48;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: var(--text-base);
+    line-height: var(--leading);
+    -webkit-font-smoothing: antialiased;
+    color-scheme: dark;
+    overflow-x: clip; /* the glow blob must never cause horizontal scroll */
+  }
+  html[data-theme='light'] {
+    color-scheme: light;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .bgdots {
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--glow) 0%, transparent 65%);
+    pointer-events: none;
+    opacity: var(--blob-opacity);
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--label-size);
+    font-weight: 500;
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--grad);
+    color: var(--on-grad);
+    font-family: var(--font-display);
+    font-size: 16px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .pill-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--acc);
+    box-shadow: 0 0 10px var(--acc);
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow);
+  }
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--border-2);
+    border-radius: var(--radius-xl);
+    backdrop-filter: blur(24px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 40px 100px -40px var(--glow);
+  }
+  .seg {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+  .seg button {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .seg button[aria-pressed='true'] {
+    background: var(--surface-2);
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--border-2);
+  }
+  .swatch {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .swatch > span {
+    border-radius: 8px;
+  }
+  .swatch[aria-pressed='true'] {
+    border: 2px solid var(--text);
+  }
+  .lp-ring {
+    background: var(--lp);
+    box-shadow: 0 20px 60px -20px var(--glow);
+  }
+  .lp-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 64px;
+    padding: 10px 14px 10px 12px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+  }
+  .lp-link.hero {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--surface-2), var(--surface-2)) padding-box,
+      var(--lp) border-box;
+    box-shadow: 0 20px 50px -24px var(--glow);
+  }
+  .lp-link small {
+    display: block;
+    margin-top: 1px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .iconbox {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--acc-soft);
+    color: var(--ink);
+  }
+  .social {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+}
+
+/* Hover motion only when the user has not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .lp-link,
+  .social,
+  .swatch {
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease,
+      background-color 0.18s ease;
+  }
+  .lp-link:hover,
+  .social:hover {
+    transform: translateY(-2px);
+  }
+}
+.lp-link:hover,
+.social:hover {
+  border-color: var(--border-2);
+}
