@@ -1,9 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-app="focus" data-theme="dark">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="text-scale" content="scale" />
+		<meta
+			name="description"
+			content="FocusFlow — a Pomodoro focus timer with sound, notifications and daily stats."
+		/>
+		<meta name="theme-color" content="#0B0B10" />
+		<link rel="icon" href="%sveltekit.assets%/favicon.svg" />
+		<script>
+			// Apply the saved dark/light choice before first paint (no flash of the wrong theme).
+			(function () {
+				var mode = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+				try {
+					var saved = localStorage.getItem('ff-mode');
+					if (saved === 'dark' || saved === 'light') mode = saved;
+				} catch (e) {}
+				document.documentElement.dataset.theme = mode;
+			})();
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
