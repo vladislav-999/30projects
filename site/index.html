@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>30 Projects in 30 Days · @vladislav_io</title>
+    <meta name="description" content="One small web app a day for 30 days, by @vladislav_io." />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <style>
+      :root {
+        --bg: #0b0b10;
+        --surface: #15151d;
+        --border: #26262f;
+        --text: #f4f4f8;
+        --muted: #a3a3b5;
+        --ink: #ff6bb8;
+        --grad: linear-gradient(135deg, #ff2e9a 0%, #22d3ee 100%);
+        color-scheme: dark;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f5f5f8;
+          --surface: #fff;
+          --border: #e3e3ea;
+          --text: #0b0b10;
+          --muted: #55556a;
+          --ink: #c2126c;
+          color-scheme: light;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background: var(--bg);
+        color: var(--text);
+        font: 15px/1.5 Inter, system-ui, sans-serif;
+        display: flex;
+        justify-content: center;
+        padding: 64px 20px;
+      }
+      main {
+        width: min(640px, 100%);
+      }
+      .mark {
+        display: inline-grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--grad);
+        color: #0b0b10;
+        font: 700 18px Impact, sans-serif;
+      }
+      h1 {
+        margin: 20px 0 8px;
+        font: 400 clamp(40px, 9vw, 64px) / 0.95 Impact, 'Anton', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+      }
+      p {
+        margin: 0 0 28px;
+        color: var(--muted);
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 10px;
+      }
+      a.day {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 18px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: var(--surface);
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      a.day:hover {
+        border-color: var(--ink);
+      }
+      a.day:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+      .num {
+        font: 500 12px ui-monospace, monospace;
+        color: var(--ink);
+        letter-spacing: 0.08em;
+      }
+      small {
+        display: block;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      footer {
+        margin-top: 40px;
+        font: 12px ui-monospace, monospace;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="mark" aria-hidden="true">30</span>
+      <h1>30 Projects in 30 Days</h1>
+      <p>One small web app a day. Source code for every project is in this repository.</p>
+      <ul>
+        <li>
+          <a class="day" href="day-01-link-in-bio/">
+            <span class="num">DAY 01</span>
+            <span>LinkPage<small>Link-in-bio page · Astro 5, Tailwind CSS 4</small></span>
+          </a>
+        </li>
+      </ul>
+      <footer>built by @vladislav_io · <a href="https://github.com/vladislav-999/30projects" style="color: inherit">GitHub</a></footer>
+    </main>
+  </body>
+</html>

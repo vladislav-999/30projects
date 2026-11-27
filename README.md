@@ -1,0 +1,26 @@
+# 30 Projects in 30 Days
+
+One small web app a day for 30 days, by [@vladislav_io](https://instagram.com/vladislav_io).
+
+**Live:** https://vladislav-999.github.io/30projects/
+
+| Day | Project | Stack | Live |
+| --- | --- | --- | --- |
+| 01 | [LinkPage — Link-in-Bio Page](day-01-link-in-bio) | Astro 5, TypeScript, Tailwind CSS 4 | [open](https://vladislav-999.github.io/30projects/day-01-link-in-bio/) |
+
+## How it works
+
+Each `day-*` folder is a standalone project with its own `package.json`, README and tests.
+On every push to `main`, [the deploy workflow](.github/workflows/deploy.yml) runs each
+project's tests, builds it with `BASE_PATH=/30projects/<folder>`, and publishes everything
+to GitHub Pages, together with the landing page in [`site/`](site).
+
+## Run one project locally
+
+```bash
+cd day-01-link-in-bio
+npm install
+npm run dev
+```
+
+MIT licensed.

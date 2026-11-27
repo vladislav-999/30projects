@@ -1,0 +1,67 @@
+name: Deploy to GitHub Pages
+
+# Builds every day-* project into its own sub-folder of one Pages site:
+#   https://vladislav-999.github.io/30projects/day-01-link-in-bio/
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: day-*/package-lock.json
+
+      - name: Build projects
+        env:
+          SITE_URL: https://vladislav-999.github.io
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp -r site/. _site/
+          for dir in day-*/; do
+            name="${dir%/}"
+            [ -f "$name/package.json" ] || continue
+            echo "::group::Build $name"
+            (
+              cd "$name"
+              npm ci
+              npm test
+              BASE_PATH="/30projects/$name" npm run build
+            )
+            if [ -d "$name/dist" ]; then out="$name/dist"
+            elif [ -d "$name/build" ]; then out="$name/build"
+            else echo "No dist/ or build/ folder in $name" >&2; exit 1; fi
+            cp -r "$out" "_site/$name"
+            echo "::endgroup::"
+          done
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
