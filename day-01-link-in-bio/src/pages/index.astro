@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ShareCard from '../components/ShareCard.astro';
+import ThemeSwitcher from '../components/ThemeSwitcher.astro';
+import rawConfig from '../data/links.json';
+import { parseLinksConfig } from '../lib/links';
+
+// All links live in src/data/links.json. A broken config renders an error state instead of a broken page.
+const result = parseLinksConfig(rawConfig);
+if (!result.ok) console.warn('[links.json]', result.errors.join('\n'));
+const config = result.ok ? result.data : null;
+const profile = config?.profile;
+---
+
+<BaseLayout
+  title={profile ? `${profile.name} (${profile.handle}) · LinkPage` : 'LinkPage'}
+  description={profile?.bio ?? 'Link-in-bio page'}
+>
+  <main id="main" class="relative z-[1] flex justify-center px-5 pt-5 md:pt-10">
+    <div
+      class="blob left-1/2 top-[-260px] hidden size-[760px] -translate-x-1/2 md:block"
+      aria-hidden="true"
+    ></div>
+
+    {config && profile ? (
+      <>
+        <ShareCard url={profile.shareUrl} class="absolute left-12 top-10 z-[2] hidden w-[280px] xl:flex" />
+
+        <aside
+          class="glass absolute right-12 top-10 z-[2] hidden w-[280px] flex-col gap-4 p-[22px] xl:flex"
+          aria-labelledby="customize-title"
+        >
+          <div class="flex items-center gap-2.5">
+            <Icon name="palette" size={16} />
+            <h2 id="customize-title" class="font-semibold">
+              Customize
+            </h2>
+          </div>
+          <hr class="border-line" />
+          <p class="label">Page theme</p>
+          <ThemeSwitcher variant="themes" labels />
+          <p class="label">Appearance</p>
+          <ThemeSwitcher variant="mode" labels />
+        </aside>
+
+        <div class="relative z-[1] flex w-full max-w-[520px] flex-col gap-4 md:gap-6">
+          <section class="flex flex-col items-center gap-1.5 text-center" aria-label="Profile">
+            <div class="lp-ring size-24 rounded-full p-1 md:size-28">
+              <div class="relative grid size-full place-items-center overflow-hidden rounded-full border-4 border-bg bg-surface">
+                <span
+                  class="font-display text-[44px] text-fg md:text-[52px]"
+                  aria-hidden={profile.avatar ? 'true' : undefined}
+                >
+                  {profile.initials}
+                </span>
+                {profile.avatar && (
+                  <img
+                    src={profile.avatar}
+                    alt={profile.name}
+                    width="104"
+                    height="104"
+                    class="absolute inset-0 size-full object-cover"
+                  />
+                )}
+              </div>
+            </div>
+            <h1 class="mt-3 font-display text-[38px] uppercase leading-[0.92] tracking-[0.01em] md:mt-[18px] md:text-[50px]">
+              {profile.name}
+            </h1>
+            <p class="font-mono text-sm text-ink">{profile.handle}</p>
+            <p class="mt-1.5 max-w-[440px] text-sm text-muted md:text-base">{profile.bio}</p>
+          </section>
+
+          <div class="card flex items-center justify-between py-1.5 pl-4 pr-1.5 xl:hidden">
+            <span class="label">Theme</span>
+            <ThemeSwitcher variant="themes" />
+          </div>
+
+          {config.links.length === 0 ? (
+            <div class="card flex flex-col items-center gap-2 p-8 text-center">
+              <p class="font-semibold">No links yet</p>
+              <p class="text-sm text-muted">
+                Add your first link in <code class="font-mono text-ink">src/data/links.json</code>.
+              </p>
+            </div>
+          ) : (
+            <nav aria-label="Links">
+              <ul class="flex flex-col gap-2.5">
+                {config.links.map((link) => (
+                  <li>
+                    <a href={link.url} class:list={['lp-link', link.featured && 'hero']} rel="noopener">
+                      <span class="iconbox">
+                        <Icon name={link.icon} />
+                      </span>
+                      <span class="min-w-0 flex-1">
+                        {link.title}
+                        {link.subtitle && <small>{link.subtitle}</small>}
+                      </span>
+                      <Icon name="arrow" size={16} class="text-muted" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+
+          {config.socials.length > 0 && (
+            <ul class="flex justify-center gap-2.5 md:gap-3" aria-label="Social profiles">
+              {config.socials.map((s) => (
+                <li>
+                  <a href={s.url} class="social" aria-label={s.label} rel="noopener">
+                    <Icon name={s.icon} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </>
+    ) : (
+      <div
+        class="card relative z-[1] flex w-full max-w-[520px] flex-col items-center gap-3 p-8 text-center"
+        role="alert"
+      >
+        <span class="iconbox">
+          <Icon name="alert" />
+        </span>
+        <h1 class="text-lg font-semibold">This page could not load its links</h1>
+        <p class="text-sm text-muted">
+          <code class="font-mono text-ink">src/data/links.json</code> has errors. Fix them and rebuild.
+        </p>
+        <ul class="text-left font-mono text-xs text-muted">
+          {!result.ok && result.errors.slice(0, 5).map((e) => <li>· {e}</li>)}
+        </ul>
+      </div>
+    )}
+  </main>
+</BaseLayout>

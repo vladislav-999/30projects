@@ -1,0 +1,136 @@
+/*
+ * 30 Projects in 30 Days — shared design tokens
+ * Source: Claude Design canvas "30 Projects in 30 Days — app family"
+ * (original stylesheet kept in _design/source/shared.css).
+ *
+ * Usage: copy this file into a project. Put `data-theme="dark|light"` on <html>
+ * and `data-app="link|focus|conv|sky|ink"` to pick the per-app accent.
+ */
+
+:root {
+  /* ---- type ---- */
+  --font-display: 'Anton', Impact, sans-serif; /* uppercase headlines */
+  --font-ui: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono:
+    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace; /* numbers, labels, code */
+  --text-base: 15px;
+  --leading: 1.45;
+  --label-size: 12px;
+  --label-tracking: 0.08em;
+
+  /* ---- radii ---- */
+  --radius-xs: 6px; /* kbd, inline code */
+  --radius-sm: 10px; /* segmented button, small icon box */
+  --radius-md: 14px; /* buttons, fields, segmented control */
+  --radius-lg: 18px; /* link rows, large buttons */
+  --radius-xl: 20px; /* cards, glass panels */
+  --radius-pill: 999px;
+
+  /* ---- spacing (4px grid) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ---- layout ---- */
+  --appbar-h: 76px;
+  --appbar-h-mobile: 64px;
+  --gutter: 48px;
+  --gutter-mobile: 20px;
+  --control-h: 48px;
+  --control-h-lg: 60px;
+  --field-h: 52px;
+
+  /* ---- brand ---- */
+  --brand-a: #ff2e9a;
+  --brand-b: #22d3ee;
+  --grad: linear-gradient(135deg, var(--brand-a) 0%, var(--brand-b) 100%);
+  --on-grad: #0b0b10;
+
+  /* ---- dark theme (default) ---- */
+  --bg: #0b0b10;
+  --surface: #15151d;
+  --surface-2: #1c1c26;
+  --border: #26262f;
+  --border-2: #33333f;
+  --text: #f4f4f8;
+  --muted: #a3a3b5;
+  --glass: rgba(21, 21, 29, 0.72);
+  --dot: rgba(255, 255, 255, 0.05);
+  --shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.8);
+  --blob-opacity: 0.55;
+
+  /* ---- default accent (LinkPage magenta) ---- */
+  --acc: #ff2e9a;
+  --ink: #ff6bb8; /* accent text that passes AA on --bg */
+  --acc-soft: rgba(255, 46, 154, 0.14);
+  --glow: rgba(255, 46, 154, 0.38);
+}
+
+[data-theme='light'] {
+  --bg: #f5f5f8;
+  --surface: #ffffff;
+  --surface-2: #f0f0f5;
+  --border: #e3e3ea;
+  --border-2: #d3d3de;
+  --text: #0b0b10;
+  --muted: #55556a;
+  --glass: rgba(255, 255, 255, 0.78);
+  --dot: rgba(11, 11, 16, 0.07);
+  --shadow: 0 24px 60px -32px rgba(20, 20, 40, 0.25);
+  --blob-opacity: 0.35;
+}
+
+/* ---- per-app accents ---- */
+[data-app='link'] {
+  --acc: #ff2e9a;
+  --ink: #ff6bb8;
+  --acc-soft: rgba(255, 46, 154, 0.14);
+  --glow: rgba(255, 46, 154, 0.38);
+}
+[data-app='focus'] {
+  --acc: #ff6347;
+  --ink: #ff8670;
+  --acc-soft: rgba(255, 99, 71, 0.14);
+  --glow: rgba(255, 99, 71, 0.38);
+}
+[data-app='conv'] {
+  --acc: #10b981;
+  --ink: #34d399;
+  --acc-soft: rgba(16, 185, 129, 0.14);
+  --glow: rgba(16, 185, 129, 0.34);
+}
+[data-app='sky'] {
+  --acc: #38bdf8;
+  --ink: #7dd3fc;
+  --acc-soft: rgba(56, 189, 248, 0.14);
+  --glow: rgba(56, 189, 248, 0.36);
+}
+[data-app='ink'] {
+  --acc: #f59e0b;
+  --ink: #fbbf24;
+  --acc-soft: rgba(245, 158, 11, 0.14);
+  --glow: rgba(245, 158, 11, 0.32);
+}
+
+/* darker accent text in light mode so it keeps AA contrast */
+[data-theme='light'][data-app='link'] {
+  --ink: #c2126c;
+}
+[data-theme='light'][data-app='focus'] {
+  --ink: #c9361b;
+}
+[data-theme='light'][data-app='conv'] {
+  --ink: #047857;
+}
+[data-theme='light'][data-app='sky'] {
+  --ink: #0369a1;
+}
+[data-theme='light'][data-app='ink'] {
+  --ink: #a14e06;
+}
