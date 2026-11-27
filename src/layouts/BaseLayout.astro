@@ -12,6 +12,8 @@ interface Props {
   description: string;
 }
 const { title, description } = Astro.props;
+// Root of the site, e.g. '/' or '/30projects/day-01-link-in-bio/' on GitHub Pages.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 // Serialise the theme bootstrap so it runs inline, before first paint (no flash of the wrong theme).
 const themeBootstrap = `(${applyStoredTheme.toString()})(document.documentElement, window);`;
@@ -25,7 +27,7 @@ const themeBootstrap = `(${applyStoredTheme.toString()})(document.documentElemen
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0B0B10" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <script is:inline set:html={themeBootstrap} />
   </head>
   <body class="relative min-h-dvh overflow-x-hidden bg-bg text-fg">
@@ -38,7 +40,7 @@ const themeBootstrap = `(${applyStoredTheme.toString()})(document.documentElemen
     </a>
 
     <header class="relative z-10 flex h-16 items-center justify-between border-b border-line px-5 md:h-[76px] md:px-12">
-      <a href="/" class="flex items-center gap-3 no-underline text-fg" aria-label="LinkPage home">
+      <a href={base} class="flex items-center gap-3 no-underline text-fg" aria-label="LinkPage home">
         <span class="mark" aria-hidden="true">
           30
         </span>

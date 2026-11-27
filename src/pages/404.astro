@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <BaseLayout title="Page not found · LinkPage" description="This page does not exist.">
@@ -8,7 +9,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p class="font-display text-7xl text-ink">404</p>
       <h1 class="text-lg font-semibold">This link does not exist</h1>
       <p class="text-sm text-muted">It may have moved. All current links are on the main page.</p>
-      <a href="/" class="lp-link hero mt-2 w-full justify-center">
+      <a href={home} class="lp-link hero mt-2 w-full justify-center">
         Back to all links
       </a>
     </div>
