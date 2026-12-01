@@ -1,0 +1,228 @@
+@import './lib/styles/tokens.css';
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+html {
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--font-ui);
+	font-size: var(--text-base);
+	line-height: var(--leading);
+	-webkit-font-smoothing: antialiased;
+	color-scheme: dark;
+	overflow-x: clip;
+}
+html[data-theme='light'] {
+	color-scheme: light;
+}
+body {
+	margin: 0;
+	min-height: 100dvh;
+	position: relative;
+}
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+button,
+input {
+	font: inherit;
+	color: inherit;
+}
+button {
+	background: none;
+	border: 0;
+	padding: 0;
+}
+svg {
+	flex-shrink: 0;
+}
+:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 3px;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+.bgdots {
+	position: fixed;
+	inset: 0;
+	background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+	background-size: 24px 24px;
+	pointer-events: none;
+	z-index: 0;
+}
+.blob {
+	position: absolute;
+	border-radius: 50%;
+	background: radial-gradient(circle, var(--glow) 0%, transparent 65%);
+	pointer-events: none;
+	opacity: var(--blob-opacity);
+	z-index: 0;
+}
+.label {
+	font-family: var(--font-mono);
+	font-size: var(--label-size);
+	font-weight: 500;
+	letter-spacing: var(--label-tracking);
+	text-transform: uppercase;
+	color: var(--muted);
+}
+.mono {
+	font-family: var(--font-mono);
+}
+.muted {
+	color: var(--muted);
+}
+.ink {
+	color: var(--ink);
+}
+.card {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-xl);
+	box-shadow: var(--shadow);
+}
+.divider {
+	height: 1px;
+	margin: 0;
+	border: 0;
+	background: var(--border);
+}
+.iconbox {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	background: var(--acc-soft);
+	color: var(--ink);
+}
+.pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 30px;
+	padding: 0 12px;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	background: var(--surface);
+	color: var(--muted);
+	font-family: var(--font-mono);
+	font-size: 12px;
+	white-space: nowrap;
+}
+.pill-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--acc);
+	box-shadow: 0 0 10px var(--acc);
+}
+.seg {
+	display: inline-flex;
+	gap: 4px;
+	padding: 4px;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+}
+.seg button {
+	display: inline-flex;
+	flex: 1 0 auto;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-width: 40px;
+	height: 40px;
+	padding: 0 14px;
+	border-radius: 10px;
+	color: var(--muted);
+	font-size: 14px;
+	font-weight: 500;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.seg button[aria-pressed='true'] {
+	background: var(--surface-2);
+	color: var(--text);
+	box-shadow: inset 0 0 0 1px var(--border-2);
+}
+.seg.grad button[aria-pressed='true'] {
+	background: var(--grad);
+	color: var(--on-grad);
+	box-shadow: none;
+	font-weight: 600;
+}
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	height: 48px;
+	padding: 0 20px;
+	border-radius: 14px;
+	background: var(--surface-2);
+	border: 1px solid var(--border);
+	color: var(--text);
+	font-weight: 600;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.btn-primary {
+	background: var(--grad);
+	color: var(--on-grad);
+	border: none;
+	box-shadow: 0 14px 34px -14px var(--glow);
+}
+.btn-lg {
+	height: 60px;
+	padding: 0 30px;
+	font-size: 17px;
+	border-radius: 18px;
+}
+.btn-icon {
+	width: 60px;
+	height: 60px;
+	padding: 0;
+	border-radius: 18px;
+}
+.skeleton {
+	background: var(--surface-2);
+	border: 1px solid var(--border);
+	border-radius: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.skeleton {
+		animation: pulse 1.2s ease-in-out infinite;
+	}
+	.btn,
+	.seg button {
+		transition:
+			background-color 0.18s ease,
+			transform 0.12s ease;
+	}
+	.btn:active {
+		transform: scale(0.97);
+	}
+}
+@keyframes pulse {
+	50% {
+		opacity: 0.55;
+	}
+}
