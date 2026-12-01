@@ -1,3 +1,5 @@
+import { asset } from '$app/paths';
+
 let ctx: AudioContext | null = null;
 
 /** Create/resume the AudioContext. Call from a click so autoplay rules allow sound later. */
@@ -61,7 +63,7 @@ export async function requestNotifications(): Promise<NotifyPermission> {
 export function notify(title: string, body: string): void {
 	if (notificationPermission() !== 'granted') return;
 	try {
-		new Notification(title, { body, tag: 'focusflow', icon: '/favicon.svg' });
+		new Notification(title, { body, tag: 'focusflow', icon: asset('/favicon.svg') });
 	} catch {
 		// Some mobile browsers only allow notifications from a service worker; skip quietly.
 	}

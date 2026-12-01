@@ -10,7 +10,10 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter()
+			adapter: adapter(),
+			// BASE_PATH lets the same build run at a domain root (Vercel) or in a sub-folder
+			// (GitHub Pages: /30projects/day-02-pomodoro). SvelteKit wants '' or '/path' (no trailing slash).
+			paths: { base: (process.env.BASE_PATH ?? '').replace(/\/$/, '') as '' | `/${string}` }
 		})
 	],
 	test: {
