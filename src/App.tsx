@@ -54,7 +54,7 @@ export default function App() {
       activeFilter === 'all'
         ? habits.map((h) => checkIns[h.id] ?? [])
         : [checkIns[activeFilter] ?? []]
-    return buildHeatmap(today, countByDay(lists))
+    return buildHeatmap(today, countByDay(lists), { single: activeFilter !== 'all' })
     // `today` only changes identity when the day rolls over (see useToday)
   }, [habits, checkIns, activeFilter, today])
 

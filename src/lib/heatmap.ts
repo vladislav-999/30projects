@@ -39,7 +39,11 @@ export function levelFor(count: number): Level {
  * Covers the last 365 days plus the padding needed to fill whole weeks.
  * Pure and cheap, but App still memoises it so hover and typing never rebuild it.
  */
-export function buildHeatmap(today: Date, counts: ReadonlyMap<DayKey, number>): Heatmap {
+export function buildHeatmap(
+  today: Date,
+  counts: ReadonlyMap<DayKey, number>,
+  { single = false }: { single?: boolean } = {},
+): Heatmap {
   const end = startOfDay(today)
   const start = startOfWeek(subWeeks(end, WEEKS - 1))
   const cells: HeatCell[] = []
@@ -56,7 +60,9 @@ export function buildHeatmap(today: Date, counts: ReadonlyMap<DayKey, number>): 
     const week = Math.floor(i / DAYS)
     const weekday = i % DAYS
     total += count
-    cells.push({ key, date, count, level: levelFor(count), week, weekday, future })
+    // One habit can only be 0 or 1 a day: show a done day in the main accent, not the palest step.
+    const level: Level = single ? (count > 0 ? 2 : 0) : levelFor(count)
+    cells.push({ key, date, count, level, week, weekday, future })
 
     if (weekday === 0) {
       const month = date.getMonth()
