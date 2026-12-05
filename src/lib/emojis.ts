@@ -1,0 +1,18 @@
+export const EMOJIS = [
+  ['🧘', 'Meditate'],
+  ['📖', 'Book'],
+  ['🏃', 'Run'],
+  ['💧', 'Water'],
+  ['🥗', 'Salad'],
+  ['💤', 'Sleep'],
+  ['✍️', 'Write'],
+  ['🎸', 'Guitar'],
+  ['💻', 'Code'],
+  ['🚶', 'Walk'],
+  ['🦷', 'Teeth'],
+  ['🌱', 'Plant'],
+  ['🧹', 'Tidy'],
+  ['🗣️', 'Language'],
+  ['💊', 'Vitamins'],
+  ['📵', 'No phone'],
+] as const

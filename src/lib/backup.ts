@@ -55,7 +55,8 @@ export function parseBackup(text: string): ParseResult {
   }
   const habits = raw.habits
   const checkIns: CheckIns = {}
-  if (!isRecord(raw.checkIns)) return { ok: false, error: 'The check-ins in this backup are damaged.' }
+  if (!isRecord(raw.checkIns))
+    return { ok: false, error: 'The check-ins in this backup are damaged.' }
   for (const habit of habits) {
     const days = raw.checkIns[habit.id] ?? []
     if (!Array.isArray(days) || !days.every(isDayKey)) {

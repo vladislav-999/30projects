@@ -78,9 +78,7 @@ export const useHabits = create<HabitsState>()(
       toggleCheckIn: (id, day) =>
         set((s) => {
           const days = s.checkIns[id] ?? []
-          const next = days.includes(day)
-            ? days.filter((d) => d !== day)
-            : [...days, day].sort()
+          const next = days.includes(day) ? days.filter((d) => d !== day) : [...days, day].sort()
           return { checkIns: { ...s.checkIns, [id]: next } }
         }),
       replaceAll: (data) => set({ habits: data.habits, checkIns: data.checkIns }),
