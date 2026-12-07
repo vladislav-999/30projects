@@ -8,6 +8,7 @@ One small web app a day for 30 days, by [@vladislav_io](https://instagram.com/vl
 | --- | --- | --- | --- |
 | 01 | [LinkPage — Link-in-Bio Page](day-01-link-in-bio) | Astro 5, TypeScript, Tailwind CSS 4 | [open](https://vladislav-999.github.io/30projects/day-01-link-in-bio/) |
 | 02 | [FocusFlow — Pomodoro Focus Timer](day-02-pomodoro) | SvelteKit, Svelte 5 runes, TypeScript | [open](https://vladislav-999.github.io/30projects/day-02-pomodoro/) |
+| 03 | [Converto — Currency Converter](day-03-currency-converter) | Vue 3, Pinia, TypeScript, vite-plugin-pwa | [open](https://vladislav-999.github.io/30projects/day-03-currency-converter/) |
 
 ## How it works
 
