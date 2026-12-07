@@ -31,8 +31,12 @@ function seedRates(): Plugin {
   }
 }
 
+// GitHub Pages serves the app from a sub-folder (BASE_PATH=/30projects/day-03-currency-converter).
+const base = (process.env.BASE_PATH ?? '').replace(/\/$/, '') + '/'
+
 // https://vite.dev/config/
 export default defineConfig({
+  base,
   plugins: [
     vue(),
     seedRates(),
@@ -49,7 +53,7 @@ export default defineConfig({
         theme_color: '#0B0B10',
         background_color: '#0B0B10',
         display: 'standalone',
-        start_url: '/',
+        // start_url and scope default to `base`, so the installed app opens in its own folder.
         icons: [
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
@@ -60,7 +64,7 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         // Non-Latin font subsets load on demand; no need to precache them.
         globIgnores: ['**/*-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2'],
-        navigateFallback: '/index.html',
+        navigateFallback: `${base}index.html`,
       },
     }),
   ],

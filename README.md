@@ -2,7 +2,7 @@
 
 A currency converter for 36 currencies that opens instantly, works offline and installs as an app.
 
-**Live demo:** [converto.vercel.app](https://example.com) _(placeholder)_
+**Live demo:** [vladislav-999.github.io/30projects/day-03-currency-converter](https://vladislav-999.github.io/30projects/day-03-currency-converter/)
 
 ![Converto screenshot](docs/screenshot.png)
 
