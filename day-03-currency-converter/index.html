@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-app="conv" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Converto — Currency Converter</title>
+    <meta name="description" content="Convert 36 currencies with live rates. Works offline and installs as an app." />
+    <meta name="theme-color" content="#0B0B10" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // Apply the saved dark/light choice before first paint (no flash of the wrong theme).
+      ;(function () {
+        var mode = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        try {
+          var saved = localStorage.getItem('cv-mode')
+          if (saved === 'dark' || saved === 'light') mode = saved
+        } catch (e) {}
+        document.documentElement.dataset.theme = mode
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>Converto needs JavaScript to convert currencies.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
