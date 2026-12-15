@@ -38,6 +38,7 @@ jobs:
           for dir in day-*/; do
             name="${dir%/}"
             [ -f "$name/package.json" ] || continue
+            if [ -f "$name/.skip-pages" ]; then echo "Skipping $name (not static, see .skip-pages)"; continue; fi
             echo "::group::Build $name"
             (
               cd "$name"
