@@ -2,7 +2,7 @@
 
 Search any city and get its current weather, a 24-hour chart and a 7-day forecast, all behind a link you can share.
 
-**Live demo:** [skycast.vercel.app](https://example.com) _(placeholder)_
+**Live demo:** [30days30projects-efdb.vercel.app](https://30days30projects-efdb.vercel.app/)
 
 ![Skycast screenshot](docs/screenshot.png)
 
@@ -51,7 +51,7 @@ npm run build
 npm start       # serve the production build
 ```
 
-Deploys to Vercel with zero config.
+Deploys to Vercel with zero config (import the repo and set the Root Directory to this folder).
 
 ---
 
