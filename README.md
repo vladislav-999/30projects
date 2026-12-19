@@ -2,7 +2,7 @@
 
 Tick your habits every day and watch a GitHub-style heatmap fill up. No account, no server: everything stays in your browser.
 
-**Live demo:** [streakly.example.com](https://example.com) _(placeholder — not deployed yet)_
+**Live demo:** [vladislav-999.github.io/30projects/day-06-streakly](https://vladislav-999.github.io/30projects/day-06-streakly/)
 
 ![Streakly screenshot](docs/screenshot.png)
 
