@@ -11,6 +11,7 @@ One small web app a day for 30 days, by [@vladislav_io](https://instagram.com/vl
 | 03 | [Converto — Currency Converter](day-03-currency-converter) | Vue 3, Pinia, TypeScript, vite-plugin-pwa | [open](https://vladislav-999.github.io/30projects/day-03-currency-converter/) |
 | 04 | [Skycast — Weather Dashboard](day-04-weather-dashboard) | Next.js 15, React 19, TypeScript, Tailwind CSS 4, Recharts | [open](https://30days30projects-efdb.vercel.app/) (Vercel) |
 | 05 | [Inkdown — Markdown Notes](day-05-markdown-notes) | React 19, Vite, React Router, Dexie, CodeMirror | [open](https://vladislav-999.github.io/30projects/day-05-markdown-notes/) |
+| 06 | [Streakly — Habit Tracker](day-06-streakly) | React, Vite, TypeScript, Tailwind CSS 4 | [open](https://vladislav-999.github.io/30projects/day-06-streakly/) |
 
 ## How it works
 
