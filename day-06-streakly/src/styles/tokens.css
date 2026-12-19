@@ -1,0 +1,182 @@
+/*
+ * 30 Projects in 30 Days — shared design tokens, v2 (Days 06+)
+ * Source: Claude Design canvas "30 Projects in 30 Days — Days 06–10"
+ * (original stylesheet kept in _design/batch2/t30.css). Days 01–05 use tokens.v1.css.
+ *
+ * Usage: copy this file into a project.
+ *   <html data-theme="dark|light">            series theme (dark is the default)
+ *   <html data-brand="ember|pulse">           optional brand skin for the page content;
+ *                                             the series header + footer keep the frame tokens
+ */
+
+:root {
+  /* ---- type ---- */
+  --font-display: 'Anton', Impact, sans-serif; /* big numbers, uppercase headlines */
+  --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif; /* UI */
+  --font-mono:
+    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace; /* labels, metrics */
+  --font-serif: 'Fraunces Variable', 'Fraunces', Georgia, serif; /* Ember only */
+  --text-base: 15px;
+  --leading: 1.5;
+
+  /* ---- radii ---- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px; /* buttons, fields */
+  --radius-lg: 16px;
+  --radius-xl: 20px; /* cards */
+  --radius-pill: 999px;
+
+  /* ---- layout ---- */
+  --appbar-h: 80px;
+  --appbar-h-mobile: 68px;
+  --container: 1280px;
+  --gutter: 48px;
+  --gutter-mobile: 16px;
+  --control-h: 48px;
+  --control-h-sm: 38px;
+  --control-h-lg: 58px;
+  --field-h: 52px;
+
+  /* ---- series brand (frame) ---- */
+  --mag: #ff2bd6;
+  --cyan: #00e5ff;
+  --grad: linear-gradient(135deg, #ff2bd6 0%, #00e5ff 100%);
+  --on-grad: #0b0b10;
+
+  /* ---- dark theme (default) ---- */
+  --bg: #0b0b10;
+  --surface: #15151d;
+  --surface-2: #1d1d27;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-2: rgba(255, 255, 255, 0.15);
+  --text: #f5f5f7;
+  --muted: #9a9aa8;
+  --ink: #ff6be3; /* accent text, AA on --bg */
+  --ink-2: #5cefff;
+  --acc: #ff2bd6;
+  --acc-soft: rgba(255, 43, 214, 0.12);
+  --glow: rgba(255, 43, 214, 0.34);
+  --glow-2: rgba(0, 229, 255, 0.22);
+  --dot: rgba(255, 255, 255, 0.06);
+  --shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.85);
+  --btn-bg: var(--grad);
+  --btn-fg: #0b0b10;
+  --btn-shadow: 0 14px 34px -14px rgba(255, 43, 214, 0.65);
+  --danger: #ff5c7a;
+  --danger-soft: rgba(255, 92, 122, 0.12);
+  --ok: #3ddc97;
+  --ok-soft: rgba(61, 220, 151, 0.12);
+  --skel: rgba(255, 255, 255, 0.07);
+  --shine: rgba(255, 255, 255, 0.07);
+  /* five-step data scale (heatmaps) */
+  --l0: #1d1d27;
+  --l1: rgba(255, 43, 214, 0.32);
+  --l2: #ff2bd6;
+  --l3: #9f7bee;
+  --l4: #00e5ff;
+}
+
+[data-theme='light'] {
+  --bg: #f7f7fa;
+  --surface: #ffffff;
+  --surface-2: #f0f0f5;
+  --border: rgba(11, 11, 16, 0.08);
+  --border-2: rgba(11, 11, 16, 0.16);
+  --text: #0b0b10;
+  --muted: #5c5c6e;
+  --ink: #b00e91;
+  --ink-2: #007c8c;
+  --acc-soft: rgba(255, 43, 214, 0.09);
+  --glow: rgba(255, 43, 214, 0.2);
+  --glow-2: rgba(0, 229, 255, 0.18);
+  --dot: rgba(11, 11, 16, 0.07);
+  --shadow: 0 20px 50px -30px rgba(20, 20, 40, 0.22);
+  --btn-shadow: 0 14px 30px -16px rgba(255, 43, 214, 0.55);
+  --danger: #c8173e;
+  --danger-soft: rgba(200, 23, 62, 0.08);
+  --ok: #0e8a5a;
+  --ok-soft: rgba(14, 138, 90, 0.1);
+  --skel: rgba(11, 11, 16, 0.06);
+  --shine: rgba(255, 255, 255, 0.8);
+  --l0: #ececf2;
+  --l1: #fbc0f0;
+}
+
+/* ---- brand skin · Day 08 Ember (espresso / crema / cream / ember) ---- */
+[data-brand='ember'] {
+  --bg: #1e1410;
+  --surface: #2a1d17;
+  --surface-2: #35261e;
+  --border: rgba(244, 237, 227, 0.1);
+  --border-2: rgba(244, 237, 227, 0.18);
+  --text: #f4ede3;
+  --muted: #c4b4a2;
+  --ink: #f2915f;
+  --ink-2: #c8a27a;
+  --acc: #e2703a;
+  --acc-soft: rgba(226, 112, 58, 0.14);
+  --glow: rgba(226, 112, 58, 0.3);
+  --glow-2: rgba(200, 162, 122, 0.2);
+  --dot: rgba(244, 237, 227, 0.05);
+  --btn-bg: #e2703a;
+  --btn-fg: #1e1410;
+  --btn-shadow: 0 14px 34px -16px rgba(226, 112, 58, 0.7);
+  --crema: #c8a27a;
+  --skel: rgba(244, 237, 227, 0.07);
+}
+[data-brand='ember'][data-theme='light'] {
+  --bg: #f4ede3;
+  --surface: #fbf7f1;
+  --surface-2: #efe5d8;
+  --border: rgba(30, 20, 16, 0.1);
+  --border-2: rgba(30, 20, 16, 0.18);
+  --text: #1e1410;
+  --muted: #6b5546;
+  --ink: #a9481b;
+  --ink-2: #7a5b3a;
+  --acc-soft: rgba(226, 112, 58, 0.12);
+  --glow: rgba(226, 112, 58, 0.22);
+  --dot: rgba(30, 20, 16, 0.06);
+  --shadow: 0 20px 50px -30px rgba(60, 30, 10, 0.28);
+  --skel: rgba(30, 20, 16, 0.07);
+}
+
+/* ---- brand skin · Day 09 Pulse (black / lime / white / grey) ---- */
+[data-brand='pulse'] {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-2: #1e1e1e;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-2: rgba(255, 255, 255, 0.18);
+  --text: #ffffff;
+  --muted: #8a8a8a;
+  --ink: #c6ff3d;
+  --ink-2: #c6ff3d;
+  --acc: #c6ff3d;
+  --acc-soft: rgba(198, 255, 61, 0.12);
+  --glow: rgba(198, 255, 61, 0.22);
+  --glow-2: rgba(198, 255, 61, 0.12);
+  --dot: rgba(255, 255, 255, 0.05);
+  --btn-bg: #c6ff3d;
+  --btn-fg: #0a0a0a;
+  --btn-shadow: 0 14px 34px -16px rgba(198, 255, 61, 0.55);
+  --lime: #c6ff3d;
+  --danger: #ff4d5e;
+}
+[data-brand='pulse'][data-theme='light'] {
+  --bg: #ffffff;
+  --surface: #f5f5f3;
+  --surface-2: #ecece8;
+  --border: rgba(10, 10, 10, 0.09);
+  --border-2: rgba(10, 10, 10, 0.18);
+  --text: #0a0a0a;
+  --muted: #666666;
+  --ink: #4a6e00;
+  --ink-2: #4a6e00;
+  --acc-soft: rgba(140, 200, 0, 0.14);
+  --glow: rgba(198, 255, 61, 0.45);
+  --dot: rgba(10, 10, 10, 0.06);
+  --danger: #d0102a;
+  --danger-soft: rgba(208, 16, 42, 0.07);
+}
