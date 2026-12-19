@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found · 30 Projects in 30 Days</title>
+    <script>
+      // GitHub Pages only serves this root 404. For a deep link into a single-page app,
+      // remember the path and load the app, which restores it (see the app's index.html).
+      ;(function () {
+        var apps = ['/30projects/day-05-markdown-notes/']
+        for (var i = 0; i < apps.length; i++) {
+          if (location.pathname.indexOf(apps[i]) === 0) {
+            try {
+              sessionStorage.setItem('spa-redirect', location.pathname + location.search + location.hash)
+            } catch (e) {}
+            location.replace(apps[i])
+            return
+          }
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <p>Page not found. <a href="/30projects/">Back to all projects</a></p>
+  </body>
+</html>
