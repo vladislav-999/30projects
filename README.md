@@ -2,7 +2,7 @@
 
 A Markdown notes app with live preview, tags and search. Everything is saved in your browser.
 
-**Live demo:** [inkdown.vercel.app](https://example.com) _(placeholder)_
+**Live demo:** [vladislav-999.github.io/30projects/day-05-markdown-notes](https://vladislav-999.github.io/30projects/day-05-markdown-notes/)
 
 ![Inkdown screenshot](docs/screenshot.png)
 

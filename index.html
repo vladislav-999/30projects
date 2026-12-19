@@ -25,6 +25,17 @@
   <body>
     <div id="root"></div>
     <noscript>Inkdown needs JavaScript to edit notes.</noscript>
+    <script>
+      // A static host answers a deep link with its 404 page, which sends the visitor here.
+      // Put the requested path back before the router reads it.
+      try {
+        var redirect = sessionStorage.getItem('spa-redirect')
+        if (redirect) {
+          sessionStorage.removeItem('spa-redirect')
+          history.replaceState(null, '', redirect)
+        }
+      } catch (e) {}
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
